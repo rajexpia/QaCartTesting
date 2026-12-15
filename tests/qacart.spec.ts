@@ -25,10 +25,14 @@ test('test', async ({ page }) => {
   await expect(page.getByRole('row', { name: 'Total $25.00', exact: true }).locator('bdi')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Proceed to checkout' })).toBeVisible();
   await page.getByRole('link', { name: 'Proceed to checkout' }).click();
+  //checout page
   await expect(page.getByRole('heading', { name: 'Checkout' })).toBeVisible();
   await expect(page.locator('tbody').getByRole('cell', { name: '$' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Place order' })).toBeVisible();
   await page.getByRole('button', { name: 'Place order' }).click();
   await page.goto('https://qa-cart.com/checkout-2/order-received/8728/?key=wc_order_jhLMKOmNlAjxp');
   await expect(page.getByText('Order number:')).toBeVisible();
+  await expect(page.getByText('8728')).toBeVisible();
+  
+
 });
